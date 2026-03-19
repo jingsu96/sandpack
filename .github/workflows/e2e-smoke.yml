@@ -1,0 +1,43 @@
+name: E2E Bundler Smoke Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundler_url:
+        description: "Bundler URL to test against"
+        required: true
+        default: "https://2-19-8.sandpack-bundler.pages.dev"
+  deployment_status:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success')
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+
+      - name: Install dependencies
+        working-directory: e2e
+        run: |
+          npm install
+          npx playwright install chromium
+
+      - name: Run E2E smoke tests
+        working-directory: e2e
+        env:
+          SANDPACK_BUNDLER_URL: ${{ inputs.bundler_url || 'https://2-19-8.sandpack-bundler.pages.dev' }}
+        run: npx playwright test
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: e2e/playwright-report/
+          retention-days: 7
