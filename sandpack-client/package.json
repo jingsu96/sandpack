@@ -55,12 +55,22 @@
     "README.md"
   ],
   "dependencies": {
-    "@codesandbox/nodebox": "0.1.8",
     "buffer": "^6.0.3",
     "dequal": "^2.0.2",
     "mime-db": "^1.52.0",
-    "outvariant": "1.4.0",
-    "static-browser-server": "1.0.3"
+    "outvariant": "1.4.0"
+  },
+  "peerDependencies": {
+    "@codesandbox/nodebox": ">=0.1.8",
+    "@webcontainer/api": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@codesandbox/nodebox": {
+      "optional": true
+    },
+    "@webcontainer/api": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/node": "^9.3.0",

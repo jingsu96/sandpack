@@ -1,12 +1,14 @@
 /* eslint-disable no-console,@typescript-eslint/no-explicit-any,prefer-rest-params,@typescript-eslint/explicit-module-boundary-types */
 
-import { PREVIEW_LOADED_MESSAGE_TYPE, Nodebox } from "@codesandbox/nodebox";
 import type {
+  NodeRuntimeAdapter,
   FilesMap,
   ShellProcess,
   FSWatchEvent,
-} from "@codesandbox/nodebox";
-import type { ShellCommandOptions } from "@codesandbox/nodebox/build/modules/shell";
+  ShellCommandOptions,
+} from "./runtime-adapter";
+import { PREVIEW_LOADED_MESSAGE_TYPE } from "./runtime-adapter";
+import { NodeboxAdapter } from "./nodebox-adapter";
 
 import type {
   ClientOptions,
@@ -35,9 +37,9 @@ export class SandpackNode extends SandpackClient {
   // General
   private emitter: EventEmitter;
 
-  // Nodebox
+  // Runtime adapter (Nodebox, WebContainers, etc.)
   private emulatorIframe!: HTMLIFrameElement;
-  private emulator!: Nodebox;
+  private emulator!: NodeRuntimeAdapter;
   private emulatorShellProcess: ShellProcess | undefined;
   private emulatorCommand: [string, string[], ShellCommandOptions] | undefined;
   private iframePreviewUrl: string | undefined;
@@ -64,8 +66,8 @@ export class SandpackNode extends SandpackClient {
     // Assign iframes
     this.manageIframes(selector);
 
-    // Init emulator
-    this.emulator = new Nodebox({
+    // Init emulator via adapter (defaults to NodeboxAdapter for backward compat)
+    this.emulator = new NodeboxAdapter({
       iframe: this.emulatorIframe,
       runtimeUrl: this.options.bundlerURL,
     });
@@ -74,7 +76,7 @@ export class SandpackNode extends SandpackClient {
     this.updateSandbox(sandboxInfo);
   }
 
-  // Initialize nodebox, should only ever be called once
+  // Initialize runtime adapter, should only ever be called once
   private async _init(files: FilesMap): Promise<void> {
     await this.emulator.connect();
 

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 
-import type { InjectMessage } from "@codesandbox/nodebox";
-import { INJECT_MESSAGE_TYPE } from "@codesandbox/nodebox";
+import type { InjectMessage } from "../runtime-adapter";
+import { INJECT_MESSAGE_TYPE } from "../runtime-adapter";
 
 // get the bundled file, which contains all dependencies
 // @ts-ignore
