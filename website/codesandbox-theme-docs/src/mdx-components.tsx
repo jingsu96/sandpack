@@ -2,8 +2,8 @@ import {
   SandpackCodeEditor,
   SandpackLayout,
   SandpackProvider,
-} from "@codesandbox/sandpack-react";
-import { sandpackDark } from "@codesandbox/sandpack-themes";
+} from "@sandpack/react";
+import { sandpackDark } from "@sandpack/themes";
 import cn from "clsx";
 import { useTheme } from "next-themes";
 import { Table, Td, Th, Tr } from "nextra/components";

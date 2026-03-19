@@ -3,15 +3,15 @@
   "private": true,
   "version": "0.0.1",
   "scripts": {
-    "build:deps": "yarn workspace @codesandbox/sandpack-client build && yarn workspace @codesandbox/sandpack-react build && yarn workspace @codesandbox/sandpack-themes build",
+    "build:deps": "yarn workspace @sandpack/client build && yarn workspace @sandpack/react build && yarn workspace @sandpack/themes build",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
-    "@codesandbox/sandpack-react": "*",
-    "@codesandbox/sandpack-themes": "*",
+    "@sandpack/react": "*",
+    "@sandpack/themes": "*",
     "@stitches/react": "^1.2.5",
     "amplitude-js": "^8.13.0",
     "eslint-config-next": "^14.0.0",

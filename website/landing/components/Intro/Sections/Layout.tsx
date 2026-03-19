@@ -7,8 +7,8 @@ import {
   SandpackPreview,
   SandpackLayout,
   useSandpack,
-} from "@codesandbox/sandpack-react";
-import { sandpackDark } from "@codesandbox/sandpack-themes";
+} from "@sandpack/react";
+import { sandpackDark } from "@sandpack/themes";
 import { useEffect, useLayoutEffect } from "react";
 import { useInView } from "react-intersection-observer";
 
@@ -103,7 +103,7 @@ export const LayoutExample: React.FC = () => {
           <Caption>Sandpack preview</Caption>
           <SandpackProvider
             customSetup={{
-              dependencies: { "@codesandbox/sandpack-react": "latest" },
+              dependencies: { "@sandpack/react": "latest" },
             }}
             files={layoutFiles}
             options={{

@@ -1,4 +1,4 @@
-import type { SandpackBundlerFiles } from "@codesandbox/sandpack-client";
+import type { SandpackBundlerFiles } from "@sandpack/client";
 import * as React from "react";
 
 import type { SandpackOptions } from "../../types";

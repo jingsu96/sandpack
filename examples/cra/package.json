@@ -5,8 +5,8 @@
   "license": "Apache-2.0",
   "author": "CodeSandbox",
   "dependencies": {
-    "@codesandbox/sandpack-react": "*",
-    "@codesandbox/sandpack-themes": "*",
+    "@sandpack/react": "*",
+    "@sandpack/themes": "*",
     "@types/react": "^18.0.15",
     "@types/react-dom": "^18.0.6",
     "react": "^18.2.0",

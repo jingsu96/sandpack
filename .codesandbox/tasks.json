@@ -36,7 +36,7 @@
     },
     "build:client": {
       "name": "Build: client",
-      "command": "yarn workspace @codesandbox/sandpack-client build",
+      "command": "yarn workspace @sandpack/client build",
       "restartOn": {
         "branch": true,
         "resume": false
@@ -44,11 +44,11 @@
     },
     "build:themes": {
       "name": "Build: themes",
-      "command": "yarn workspace @codesandbox/sandpack-themes build"
+      "command": "yarn workspace @sandpack/themes build"
     },
     "build:react": {
       "name": "Build: react",
-      "command": "yarn workspace @codesandbox/sandpack-react build"
+      "command": "yarn workspace @sandpack/react build"
     },
     "dev:website-docs": {
       "name": "Dev: website docs",

@@ -1,0 +1,12 @@
+{
+  "name": "@codesandbox/sandpack-client",
+  "version": "2.19.8",
+  "description": "DEPRECATED: Use @sandpack/client instead",
+  "deprecated": "This package has been renamed to @sandpack/client. Please update your imports.",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "dependencies": {
+    "@sandpack/client": "^2.19.8"
+  },
+  "license": "Apache-2.0"
+}

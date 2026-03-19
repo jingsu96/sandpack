@@ -1,9 +1,9 @@
-import type { CodeEditorRef } from "@codesandbox/sandpack-react";
+import type { CodeEditorRef } from "@sandpack/react";
 import {
   SandpackCodeEditor,
   SandpackPreview,
   useSandpack,
-} from "@codesandbox/sandpack-react";
+} from "@sandpack/react";
 import { useTransform, useViewportScroll } from "framer-motion";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 

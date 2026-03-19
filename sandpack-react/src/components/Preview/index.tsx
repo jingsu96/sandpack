@@ -1,7 +1,7 @@
 import type {
   SandpackClient,
   SandpackMessage,
-} from "@codesandbox/sandpack-client";
+} from "@sandpack/client";
 import * as React from "react";
 
 import {

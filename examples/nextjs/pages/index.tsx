@@ -1,5 +1,5 @@
-import { Sandpack } from "@codesandbox/sandpack-react";
-import { githubLight, sandpackDark } from "@codesandbox/sandpack-themes";
+import { Sandpack } from "@sandpack/react";
+import { githubLight, sandpackDark } from "@sandpack/themes";
 
 const Home: React.FC = () => {
   return (
