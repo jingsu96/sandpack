@@ -1,4 +1,4 @@
-import type { FilesMap, WorkerStatusUpdate } from "@codesandbox/nodebox";
+import type { FilesMap, WorkerStatusUpdate } from "./runtime-adapter";
 
 import type {
   BaseSandpackMessage,

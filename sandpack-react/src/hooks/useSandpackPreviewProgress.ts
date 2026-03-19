@@ -1,4 +1,8 @@
-import type { WorkerStatusUpdate } from "@codesandbox/nodebox";
+interface WorkerStatusUpdate {
+  state: string;
+  name?: string;
+  totalPending?: number;
+}
 import * as React from "react";
 
 import { useSandpack } from "./useSandpack";

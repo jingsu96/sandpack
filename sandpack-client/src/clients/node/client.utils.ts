@@ -1,4 +1,4 @@
-import type { ShellCommandOptions } from "@codesandbox/nodebox/build/modules/shell";
+import type { ShellCommandOptions } from "./runtime-adapter";
 import { invariant } from "outvariant";
 
 import type { SandpackBundlerFiles } from "../..";
