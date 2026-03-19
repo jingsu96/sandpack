@@ -155,6 +155,27 @@ export const CloseIcon = (): React.ReactElement => (
   </SVG>
 );
 
+export const DownloadIcon = (): React.ReactElement => (
+  <SVG fill="none" stroke="currentColor">
+    <title>Download as ZIP</title>
+    <path
+      d="M8 2.66663V10.6666"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M5.33331 8L7.99998 10.6667L10.6666 8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M2.66669 13.3334H13.3334"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </SVG>
+);
+
 export const ConsoleIcon = (): React.ReactElement => (
   <SVG>
     <title>Open browser console</title>

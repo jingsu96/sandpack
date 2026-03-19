@@ -21,6 +21,20 @@ import type { SANDBOX_TEMPLATES } from "./templates";
 import type { CodeEditorProps } from ".";
 
 /**
+ * @category Export
+ */
+export interface SandpackExportPlugin {
+  name: string;
+  label: string;
+  icon?: React.ReactNode;
+  export(context: {
+    files: SandpackBundlerFiles;
+    environment?: SandboxEnvironment;
+    activeFile: string;
+  }): Promise<void> | void;
+}
+
+/**
  * ------------------------ Public documentation ------------------------
  *
  * From this section on, all types are artificially created and maintained
@@ -115,6 +129,23 @@ export interface SandpackOptions {
   showTabs?: boolean;
   showConsoleButton?: boolean;
   showConsole?: boolean;
+
+  /**
+   * Controls the visibility of the export button. When true, an export
+   * button is shown in the preview. Defaults to true.
+   *
+   * Replaces the deprecated `showOpenInCodeSandbox` option.
+   */
+  showExportButton?: boolean;
+
+  /**
+   * A custom export plugin to use for the export button. When not provided,
+   * the default DownloadZipPlugin is used.
+   *
+   * @see SandpackExportPlugin
+   */
+  exportPlugin?: SandpackExportPlugin;
+
   closableTabs?: boolean;
   wrapContent?: boolean;
   resizablePanels?: boolean;
@@ -504,6 +535,23 @@ interface SandpackInternalProps<
     showTabs?: boolean;
     showConsoleButton?: boolean;
     showConsole?: boolean;
+
+    /**
+     * Controls the visibility of the export button. When true, an export
+     * button is shown in the preview. Defaults to true.
+     *
+     * Replaces the deprecated `showOpenInCodeSandbox` option.
+     */
+    showExportButton?: boolean;
+
+    /**
+     * A custom export plugin to use for the export button. When not provided,
+     * the default DownloadZipPlugin is used.
+     *
+     * @see SandpackExportPlugin
+     */
+    exportPlugin?: SandpackExportPlugin;
+
     closableTabs?: boolean;
     wrapContent?: boolean;
     resizablePanels?: boolean;

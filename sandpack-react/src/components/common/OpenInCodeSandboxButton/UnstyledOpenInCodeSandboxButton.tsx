@@ -4,7 +4,9 @@ import LZString from "lz-string";
 import * as React from "react";
 
 import { useSandpack } from "../../../hooks/useSandpack";
-import type { SandboxEnvironment, SandpackState } from "../../../types";
+import type { SandpackState, SandboxEnvironment } from "../../../types";
+
+let hasWarnedUnstyled = false;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const getParameters = (parameters: Record<string, any>): string =>
@@ -43,9 +45,28 @@ const getFileParameters = (
   });
 };
 
+/**
+ * @deprecated Use `UnstyledExportButton` with `CodeSandboxExportPlugin` instead.
+ *
+ * ```tsx
+ * import { UnstyledExportButton, CodeSandboxExportPlugin } from "@codesandbox/sandpack-react";
+ *
+ * <UnstyledExportButton exportPlugin={CodeSandboxExportPlugin}>
+ *   Open in CodeSandbox
+ * </UnstyledExportButton>
+ * ```
+ */
 export const UnstyledOpenInCodeSandboxButton: React.FC<
   React.HtmlHTMLAttributes<unknown>
 > = (props) => {
+  if (!hasWarnedUnstyled) {
+    hasWarnedUnstyled = true;
+    console.warn(
+      "[sandpack-react]: UnstyledOpenInCodeSandboxButton is deprecated. " +
+        "Use UnstyledExportButton with CodeSandboxExportPlugin instead."
+    );
+  }
+
   const { sandpack } = useSandpack();
 
   if (sandpack.exportOptions) {
