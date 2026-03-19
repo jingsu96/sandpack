@@ -52,7 +52,7 @@ const configs = [
         preventAssignment: true,
         values: {
           global: "globalThis",
-          "process.env.CODESANDBOX_ENV": `"${process.env.CODESANDBOX_ENV}"`,
+          "process.env.SANDPACK_ENV": `"${process.env.SANDPACK_ENV}"`,
           "process.env.PACKAGE_VERSION": `"${pkg.version}"`,
         },
       }),

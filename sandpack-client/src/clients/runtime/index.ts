@@ -32,12 +32,12 @@ import { getExtension, getTemplate } from "./utils";
 const SUFFIX_PLACEHOLDER = "-{{suffix}}";
 
 const BUNDLER_URL =
-  process.env.CODESANDBOX_ENV === "development"
+  process.env.SANDPACK_ENV === "development"
     ? "http://localhost:3000/"
     : `https://${process.env.PACKAGE_VERSION?.replace(
         /\./g,
         "-"
-      )}${SUFFIX_PLACEHOLDER}-sandpack.codesandbox.io/`;
+      )}${SUFFIX_PLACEHOLDER}.sandpack-bundler.pages.dev/`;
 
 export class SandpackRuntime extends SandpackClient {
   fileResolverProtocol?: Protocol;
@@ -164,12 +164,6 @@ export class SandpackRuntime extends SandpackClient {
     // if it's a custom, skip the rest
     if (this.options.bundlerURL) {
       return bundlerURL;
-    }
-
-    if (this.options.teamId) {
-      bundlerURL =
-        bundlerURL.replace("https://", "https://" + this.options.teamId + "-") +
-        `?cache=${Date.now()}`;
     }
 
     if (this.options.experimental_enableServiceWorker) {
@@ -417,6 +411,8 @@ export class SandpackRuntime extends SandpackClient {
 
   /**
    * Get the URL of the contents of the current sandbox
+   *
+   * @deprecated Use the ExportButton plugin system instead. This method will be removed in a future version.
    */
   public getCodeSandboxURL(): Promise<{
     sandboxId: string;
