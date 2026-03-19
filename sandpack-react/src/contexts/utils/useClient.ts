@@ -71,7 +71,7 @@ type UseClient = (
 ) => [SandpackConfigState, UseClientOperations];
 
 export const useClient: UseClient = (
-  { options, customSetup, teamId, sandboxId },
+  { options, customSetup },
   filesState
 ) => {
   options ??= {};
@@ -191,11 +191,9 @@ export const useClient: UseClient = (
           showLoadingScreen: false,
           reactDevTools: state.reactDevTools,
           customNpmRegistries: customSetup?.npmRegistries,
-          teamId,
           experimental_enableServiceWorker:
             !!options?.experimental_enableServiceWorker,
           experimental_stableServiceWorkerId: await getStableServiceWorkerId(),
-          sandboxId,
         }
       );
 

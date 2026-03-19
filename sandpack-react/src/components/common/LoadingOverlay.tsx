@@ -103,10 +103,7 @@ export const LoadingOverlay: React.FC<
               This means sandpack cannot connect to the runtime or your network
               is having some issues. Please check the network tab in your
               browser and try again. If the problem persists, report it via{" "}
-              <a href="mailto:hello@codesandbox.io?subject=Sandpack Timeout Error">
-                email
-              </a>{" "}
-              or submit an issue on{" "}
+              submit an issue on{" "}
               <a
                 href="https://github.com/codesandbox/sandpack/issues"
                 rel="noreferrer noopener"
