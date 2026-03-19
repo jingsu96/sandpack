@@ -59,8 +59,7 @@
     "buffer": "^6.0.3",
     "dequal": "^2.0.2",
     "mime-db": "^1.52.0",
-    "outvariant": "1.4.0",
-    "static-browser-server": "1.0.3"
+    "outvariant": "1.4.0"
   },
   "devDependencies": {
     "@types/node": "^9.3.0",
