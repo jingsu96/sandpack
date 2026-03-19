@@ -1,0 +1,10 @@
+# Cloudflare Pages configuration for the Sandpack Static Server
+# This serves the relay page (index.html) and service worker (sw.js)
+# that enable the static preview iframe to serve files from memory.
+
+name = "sandpack-static-server"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "."
+
+# No build step needed — the static assets are served directly.
+# Deploy with: npx wrangler pages deploy .

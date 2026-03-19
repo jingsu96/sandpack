@@ -1,0 +1,11 @@
+# Cloudflare Pages configuration for the Sandpack Bundler SPA
+# This hosts the forked bundler application that compiles and executes
+# user code inside the Sandpack iframe.
+
+name = "sandpack-bundler"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "./dist"
+
+# The bundler SPA must be built before deployment.
+# Copy the bundler build output into ./dist, then deploy:
+#   npx wrangler pages deploy ./dist

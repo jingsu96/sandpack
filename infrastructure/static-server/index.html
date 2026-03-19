@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandpack Static Preview</title>
+</head>
+<body>
+  <script>
+    /**
+     * Sandpack Static Server — Relay Page
+     *
+     * This page acts as a bridge between the parent Sandpack client and the
+     * service worker (sw.js).  The parent sends a "preview/init" message with
+     * a MessagePort; all subsequent preview/request and preview/response
+     * messages are forwarded between the SW and the parent through that port.
+     *
+     * Channel identifier: $CSB_RELAY
+     */
+    (function () {
+      var CHANNEL = "$CSB_RELAY";
+      var parentPort = null;
+      var swReady = false;
+      var pendingMessages = [];
+
+      // --------------- Service Worker registration ---------------
+
+      function registerServiceWorker() {
+        if (!("serviceWorker" in navigator)) {
+          console.error("[sandpack] Service workers are not supported in this browser.");
+          return;
+        }
+
+        navigator.serviceWorker
+          .register("/sw.js", { scope: "/" })
+          .then(function (registration) {
+            console.log("[sandpack] SW registered, scope:", registration.scope);
+            return navigator.serviceWorker.ready;
+          })
+          .then(function () {
+            swReady = true;
+
+            // Flush any messages that arrived before the SW was ready
+            pendingMessages.forEach(function (msg) {
+              forwardToSW(msg);
+            });
+            pendingMessages = [];
+
+            // Notify parent that preview is ready
+            if (parentPort) {
+              parentPort.postMessage({
+                $channel: CHANNEL,
+                $type: "preview/ready",
+              });
+            }
+          })
+          .catch(function (err) {
+            console.error("[sandpack] SW registration failed:", err);
+          });
+      }
+
+      // --------------- Message forwarding ---------------
+
+      /**
+       * Forward a message from the parent port to the active service worker.
+       */
+      function forwardToSW(msg) {
+        if (navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage(msg);
+        }
+      }
+
+      /**
+       * Listen for messages coming FROM the service worker and relay them to
+       * the parent port.
+       */
+      navigator.serviceWorker.addEventListener("message", function (evt) {
+        var data = evt.data;
+        if (typeof data === "object" && data.$channel === CHANNEL) {
+          if (parentPort) {
+            parentPort.postMessage(data);
+          }
+        }
+      });
+
+      // --------------- Parent ↔ Relay handshake ---------------
+
+      /**
+       * The parent sends "preview/init" with a transferable MessagePort.
+       * We store that port and use it for all further communication.
+       */
+      window.addEventListener("message", function (evt) {
+        var data = evt.data;
+        if (typeof data !== "object" || data.$channel !== CHANNEL) {
+          return;
+        }
+
+        if (data.$type === "preview/init") {
+          // The parent transfers port2 of a MessageChannel
+          parentPort = evt.ports[0];
+
+          if (!parentPort) {
+            console.error("[sandpack] preview/init received without a MessagePort.");
+            return;
+          }
+
+          // Listen for messages from parent (e.g. preview/response)
+          parentPort.onmessage = function (portEvt) {
+            var msg = portEvt.data;
+            if (typeof msg === "object" && msg.$channel === CHANNEL) {
+              if (swReady) {
+                forwardToSW(msg);
+              } else {
+                pendingMessages.push(msg);
+              }
+            }
+          };
+
+          // Register the SW now that we have the parent port
+          registerServiceWorker();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
