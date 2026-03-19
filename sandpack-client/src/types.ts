@@ -61,17 +61,6 @@ export interface ClientOptions {
   customNpmRegistries?: NpmRegistry[];
 
   /**
-   * CodeSandbox sandbox id: used internally by codesandbox
-   */
-  sandboxId?: string;
-
-  /**
-   * CodeSandbox team id: with this information, bundler can connect to CodeSandbox
-   * and unlock a few capabilities
-   */
-  teamId?: string;
-
-  /**
    * Enable the service worker feature for sandpack-bundler
    */
   experimental_enableServiceWorker?: boolean;
@@ -90,8 +79,7 @@ export interface SandboxSetup {
   template?: SandpackTemplate;
 
   /**
-   * Only use unpkg for fetching the dependencies, no preprocessing. It's slower, but doesn't talk
-   * to AWS.
+   * Only use unpkg for fetching the dependencies, no preprocessing. It's slower.
    */
   disableDependencyPreprocessing?: boolean;
 }

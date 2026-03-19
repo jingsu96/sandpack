@@ -76,11 +76,6 @@ export interface SandpackProps {
    */
   options?: SandpackOptions;
 
-  /**
-   * CodeSandbox team id: with this information, bundler can connect to CodeSandbox
-   * and unlock a few capabilities, like private dependencies.
-   */
-  teamId?: string;
 }
 
 /**
@@ -242,23 +237,6 @@ export interface SandpackSetup {
    */
   npmRegistries?: NpmRegistry[];
 
-  exportOptions?: SandpackExportOptions;
-}
-
-interface SandpackExportOptions {
-  /**
-   * Workspace API key from codesandbox.io/t/permissions.
-   * When set, the sandbox will be create inside the given workspace id.
-   */
-  apiToken: string;
-
-  /**
-   * The default visibility of the new sandboxes inside the workspace.
-   *
-   * @note Use `private` if there is a private registry or private NPM
-   * configured in your workspace.
-   */
-  privacy: "private" | "public";
 }
 
 /**
@@ -448,8 +426,6 @@ interface SandpackRootProps<
   template?: TemplateName;
   customSetup?: SandpackSetup;
   theme?: SandpackThemeProp;
-  teamId?: string;
-  sandboxId?: string;
 }
 
 export interface SandpackInternalOptions<
@@ -580,8 +556,6 @@ export interface SandpackState {
    * otherwise, it'll return `pristine`
    */
   editorState: EditorState;
-  teamId?: string;
-  exportOptions?: SandpackExportOptions;
   error: SandpackError | null;
   files: SandpackBundlerFiles;
   environment?: SandboxEnvironment;
