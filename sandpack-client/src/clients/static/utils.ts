@@ -1,4 +1,4 @@
-import type { FileContent } from "static-browser-server";
+import type { FileContent } from "./preview-controller";
 
 export const insertHtmlAfterRegex = (
   regex: RegExp,

@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import type { FilesMap } from "@codesandbox/nodebox";
-import type { FileContent } from "static-browser-server";
-import { PreviewController } from "static-browser-server";
+import type { FileContent } from "./preview-controller";
+import { PreviewController } from "./preview-controller";
+
+type FilesMap = Record<string, string | Uint8Array>;
 
 import type {
   ClientOptions,
