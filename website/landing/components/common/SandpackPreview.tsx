@@ -1,5 +1,5 @@
-import { Sandpack } from "@codesandbox/sandpack-react";
-import { sandpackDark } from "@codesandbox/sandpack-themes";
+import { Sandpack } from "@sandpack/react";
+import { sandpackDark } from "@sandpack/themes";
 
 import { styled } from "../../stitches.config";
 

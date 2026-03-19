@@ -9,8 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@codesandbox/sandpack-react": "*",
-    "@codesandbox/sandpack-themes": "*",
+    "@sandpack/react": "*",
+    "@sandpack/themes": "*",
     "@types/node": "18.15.11",
     "@types/react": "18.0.37",
     "@types/react-dom": "18.0.11",

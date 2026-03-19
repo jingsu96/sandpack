@@ -1,6 +1,6 @@
 "use client";
 
-import { getSandpackCssText } from "@codesandbox/sandpack-react";
+import { getSandpackCssText } from "@sandpack/react";
 import { useServerInsertedHTML } from "next/navigation";
 
 /**
