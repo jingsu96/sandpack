@@ -1,0 +1,4 @@
+/*
+  Access-Control-Allow-Origin: *
+  Service-Worker-Allowed: /
+  Cross-Origin-Embedder-Policy: credentialless
